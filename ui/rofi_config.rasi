@@ -1,0 +1,42 @@
+configuration {
+    font: "Monospace 10";
+    show-icons: true;
+}
+window {
+    width: 500px;
+    border: 2px;
+    border-color: #00F0F0;
+    background-color: #0D0D1A;
+    border-radius: 8px;
+    location: center;
+    anchor: center;
+}
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 8px;
+    padding: 10px;
+}
+inputbar {
+    children: [ prompt, entry ];
+    background-color: #1A1A2E;
+    border-radius: 5px;
+    padding: 8px;
+}
+prompt {
+    text-color: #00F0F0;
+}
+entry {
+    text-color: #00F0F0;
+}
+listview {
+    background-color: transparent;
+    lines: 10;
+}
+element {
+    padding: 6px 10px;
+    text-color: #00F0F0;
+}
+element selected {
+    background-color: #F000F0;
+    text-color: #0D0D1A;
+}

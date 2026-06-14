@@ -1,0 +1,56 @@
+# Conkyrc - Configuración de Conky para Wilson Dashboard
+# Requisito: conky
+
+conky.config = {
+    alignment = 'top_right',
+    background = true,
+    border_width = 1,
+    cpu_avg_samples = 2,
+    default_color = 'white',
+    default_outline_color = 'white',
+    default_shade_color = 'white',
+    draw_borders = false,
+    draw_graph_borders = true,
+    draw_outline = false,
+    draw_shades = false,
+    extra_newline = false,
+    font = 'Monospace:size=9',
+    gap_x = 10,
+    gap_y = 10,
+    maximum_width = 280,
+    minimum_height = 5,
+    minimum_width = 5,
+    net_avg_samples = 2,
+    no_buffers = true,
+    out_to_console = false,
+    out_to_ncurses = false,
+    out_to_stderr = false,
+    out_to_x = true,
+    output_methods = 'x',
+    own_window = true,
+    own_window_argb_value = 100,
+    own_window_argb_visual = true,
+    own_window_class = 'Conky',
+    own_window_colour = '000000',
+    own_window_transparent = true,
+    own_window_type = 'override',
+    show_graph_range = false,
+    show_graph_scale = false,
+    stippled_borders = 0,
+    update_interval = 3.0,
+    uppercase = false,
+    use_spacer = 'right',
+    use_xft = true,
+}
+
+conky.text = [[
+╔══════════════════════════════╗
+║ ${color 00F0F0}WILSON SYSTEM ${color}║
+╠══════════════════════════════╣
+║ CPU: ${cpu}% | ${cpubar 4}║
+║ RAM: ${memperc}% | ${membar 4}║
+║ DISK: ${fs_used_perc /}% | ${fs_bar 4 /}║
+║ UP: ${upspeedf} | DOWN: ${downspeedf}║
+║ Procesos: ${processes}║
+╚══════════════════════════════╝
+]]
