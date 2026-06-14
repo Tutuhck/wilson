@@ -1,0 +1,61 @@
+# Base de conocimiento - Linux básico
+
+## Comandos esenciales
+
+### Navegación
+- `cd` - Cambiar directorio
+- `ls` - Listar archivos
+- `pwd` - Mostrar directorio actual
+- `mkdir` - Crear directorio
+- `rmdir` - Eliminar directorio vacío
+
+### Archivos
+- `cp` - Copiar archivos
+- `mv` - Mover/renombrar
+- `rm` - Eliminar
+- `touch` - Crear archivo vacío
+- `cat` - Mostrar contenido
+- `grep` - Buscar texto
+
+### Permisos
+- `chmod` - Cambiar permisos
+- `chown` - Cambiar propietario
+- `sudo` - Ejecutar como administrador
+
+### Sistema
+- `ps` - Procesos activos
+- `top` - Monitor de sistema
+- `df` - Espacio en disco
+- `du` - Uso de carpeta
+- `uname` - Información del SO
+
+## Tips y trucos
+
+1. **Wildcard**: `*` representa cualquier carácter
+   ```bash
+   rm *.txt  # Elimina todos los archivos .txt
+   ```
+
+2. **Tuberías**: Encadena comandos con `|`
+   ```bash
+   cat archivo.txt | grep "texto" | wc -l
+   ```
+
+3. **Redireccionamiento**: Guarda salida con `>`
+   ```bash
+   ls > lista.txt
+   ```
+
+4. **Variables**: Accede con `$`
+   ```bash
+   echo $HOME
+   echo $PATH
+   ```
+
+## Variables de entorno importantes
+
+- `$HOME` - Tu directorio personal
+- `$PATH` - Dónde busca comandos ejecutables
+- `$SHELL` - Tu shell predeterminado
+- `$USER` - Tu usuario actual
+- `$PWD` - Directorio actual

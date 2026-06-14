@@ -1,0 +1,61 @@
+# Base de conocimiento - Git y GitHub
+
+## Configuración inicial
+
+```bash
+git config --global user.name "Tu Nombre"
+git config --global user.email "tu@email.com"
+```
+
+## Comandos esenciales
+
+### Crear repositorio
+```bash
+git init                    # Inicializar repo
+git clone <url>             # Clonar repo existente
+```
+
+### Cambios
+```bash
+git status                  # Ver estado
+git add archivo.txt         # Añadir cambios
+git add .                   # Añadir todos
+git commit -m "Mensaje"     # Confirmar cambios
+```
+
+### Ramas
+```bash
+git branch                  # Listar ramas
+git branch nueva-rama       # Crear rama
+git checkout rama           # Cambiar a rama
+git checkout -b nueva       # Crear y cambiar
+```
+
+### Sincronización
+```bash
+git pull                    # Descargar cambios
+git push                    # Enviar cambios
+git fetch                   # Obtener sin fusionar
+```
+
+### Historial
+```bash
+git log                     # Ver commits
+git log --oneline           # Formato compacto
+git diff                    # Ver diferencias
+```
+
+## Flujo de trabajo
+
+1. **Hacer cambios** en tus archivos
+2. **Preparar**: `git add .`
+3. **Confirmar**: `git commit -m "Descripción"`
+4. **Sincronizar**: `git push`
+5. **Actualizar**: `git pull`
+
+## Tips
+
+- Commits pequeños y frecuentes
+- Mensajes claros y descriptivos
+- Una rama por feature
+- Siempre pull antes de push

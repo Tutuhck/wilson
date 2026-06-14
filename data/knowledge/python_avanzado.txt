@@ -1,0 +1,71 @@
+# Base de conocimiento - Python avanzado
+
+## Decoradores
+
+Los decoradores son funciones que modifican el comportamiento de otras funciones:
+
+```python
+def decorador(func):
+    def wrapper(*args, **kwargs):
+        print("Antes de ejecutar")
+        resultado = func(*args, **kwargs)
+        print("Después de ejecutar")
+        return resultado
+    return wrapper
+
+@decorador
+def mi_funcion():
+    return "Hola"
+```
+
+## Context Managers
+
+Gestiona recursos automáticamente:
+
+```python
+with open('archivo.txt') as f:
+    contenido = f.read()
+# El archivo se cierra automáticamente
+```
+
+## Generadores
+
+Crean secuencias sin guardar todo en memoria:
+
+```python
+def mi_generador():
+    for i in range(1000000):
+        yield i
+
+for num in mi_generador():
+    print(num)
+```
+
+## List comprehensions
+
+Crea listas de forma concisa:
+
+```python
+cuadrados = [x**2 for x in range(10)]
+pares = [x for x in range(10) if x % 2 == 0]
+```
+
+## Lambda
+
+Funciones anónimas:
+
+```python
+funcion = lambda x: x * 2
+print(funcion(5))  # 10
+
+resultado = map(lambda x: x**2, [1, 2, 3, 4])
+```
+
+## Dict comprehensions
+
+Crea diccionarios:
+
+```python
+dict_cuadrados = {x: x**2 for x in range(5)}
+# {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}
+```
