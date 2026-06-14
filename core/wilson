@@ -1,0 +1,129 @@
+#!/bin/bash
+# WILSON 2.0 - Asistente personal modular
+# Uso: wilson [comando] [opciones]
+
+set -o pipefail
+WILSON_DIR="$HOME/.wilson"
+DB="$WILSON_DIR/data/wilson.db"
+export WILSON_DIR DB
+
+# Colores (solo para ayuda)
+CYA='\033[0;36m'; MAG='\033[0;35m'; VER='\033[0;32m'; NC='\033[0m'
+
+# Función de ayuda
+show_help() {
+    cat << EOF
+${CYA}╔══════════════════════════════════════════════════════════════╗
+║   ${MAG}WILSON 2.0 - Asistente personal modular${CYA}                    ║
+╠══════════════════════════════════════════════════════════════╣
+║  ${VER}COMANDOS PRINCIPALES${CYA}                                         ║
+║  aquarium        Acuario interactivo (Python/curses)        ║
+║  dashboard       Monitor de recursos (actualización 3s)     ║
+║  youtube         Buscar y reproducir vídeos/audio YouTube   ║
+║  assistant       IA local (ollama) bajo demanda             ║
+║  library         Gestión de biblioteca personal             ║
+║  notes           Notas rápidas en MD                        ║
+║  timer           Temporizador y cronómetro                  ║
+║  snippets        Guardar y ejecutar comandos frecuentes     ║
+║  github          Buscar/guardar repositorios                ║
+║  learn [tema]    Mostrar contenido de la base conocimiento  ║
+║  search "texto"  Buscar en toda la base de conocimiento     ║
+║  scan            Detectar herramientas instaladas           ║
+║  install         Instalar dependencias recomendadas         ║
+║  backup          Respaldar configuración y datos            ║
+║  on|off          Activar/desactivar efectos visuales        ║
+║  menu            Lanzar menú gráfico con Rofi               ║
+║  help            Mostrar esta ayuda                         ║
+╚══════════════════════════════════════════════════════════════╝
+EOF
+}
+
+# Verificar que la base de datos existe, si no, inicializar
+if [ ! -f "$DB" ]; then
+    echo "⚙️  Inicializando base de datos..."
+    mkdir -p "$WILSON_DIR/data"
+    sqlite3 "$DB" < "$WILSON_DIR/data/schema.sql"
+    # Insertar estado inicial
+    sqlite3 "$DB" "INSERT INTO estado (dia, hambre, suciedad, puntos) VALUES (1,80,10,100);"
+fi
+
+# Enrutador de comandos
+case "$1" in
+    aquarium)
+        shift
+        python3 "$WILSON_DIR/core/aquarium.py" "$@"
+        ;;
+    dashboard)
+        python3 "$WILSON_DIR/core/dashboard.py"
+        ;;
+    youtube)
+        shift
+        bash "$WILSON_DIR/modules/youtube.sh" "$@"
+        ;;
+    assistant)
+        shift
+        bash "$WILSON_DIR/core/assistant.sh" "$@"
+        ;;
+    library)
+        shift
+        python3 "$WILSON_DIR/modules/library.py" "$@"
+        ;;
+    notes)
+        shift
+        bash "$WILSON_DIR/modules/notes.sh" "$@"
+        ;;
+    timer)
+        shift
+        bash "$WILSON_DIR/modules/timer.sh" "$@"
+        ;;
+    snippets)
+        shift
+        bash "$WILSON_DIR/modules/snippets.sh" "$@"
+        ;;
+    github)
+        shift
+        bash "$WILSON_DIR/modules/github.sh" "$@"
+        ;;
+    learn)
+        if [ -n "$2" ]; then
+            cat "$WILSON_DIR/data/knowledge/${2}.txt" 2>/dev/null | less || echo "Tema no encontrado. Temas disponibles:"
+            ls "$WILSON_DIR/data/knowledge/" 2>/dev/null | sed 's/.txt//'
+        else
+            echo "Temas disponibles:"
+            ls "$WILSON_DIR/data/knowledge/" 2>/dev/null | sed 's/.txt//'
+        fi
+        ;;
+    search)
+        shift
+        if [ -n "$1" ]; then
+            grep -ri "$1" "$WILSON_DIR/data/knowledge/" 2>/dev/null | less
+        else
+            echo "Uso: wilson search 'texto'"
+        fi
+        ;;
+    scan)
+        bash "$WILSON_DIR/modules/scan_install.sh" scan
+        ;;
+    install)
+        bash "$WILSON_DIR/modules/scan_install.sh" install
+        ;;
+    backup)
+        fecha=$(date +%Y%m%d_%H%M%S)
+        mkdir -p "$WILSON_DIR/backups/$fecha"
+        cp "$DB" "$WILSON_DIR/backups/$fecha/"
+        cp -r "$WILSON_DIR/data/knowledge" "$WILSON_DIR/backups/$fecha/" 2>/dev/null
+        echo "✅ Backup creado en $WILSON_DIR/backups/$fecha"
+        ;;
+    on|off)
+        bash "$WILSON_DIR/core/utils.sh" entorno "$1"
+        ;;
+    menu)
+        bash "$WILSON_DIR/core/utils.sh" menu
+        ;;
+    help|--help|-h)
+        show_help
+        ;;
+    *)
+        show_help
+        ;;
+esac
